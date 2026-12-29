@@ -1,149 +1,153 @@
-<!doctype html>
+```html
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#35060f">
 <title>Venkateswarlu & Bhagya | Wedding Invitation</title>
-<meta name="claude:search" content="An English wedding invitation card with a tap-to-open cover, marigold toran, falling hearts, live countdown, event cards, calendar and WhatsApp buttons.">
+<meta name="description" content="You are invited to celebrate the wedding of Venkateswarlu and Bhagya on 31 December 2026.">
+
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marcellus&display=swap" rel="stylesheet">
+
 <style>
-:root{--maroon:#5a0f1f;--deep:#35060f;--gold:#d4a84b;--mari:#f59e0b;--leaf:#2f6b3a;--ivory:#fff8ea;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{scroll-behavior:smooth}
-body{background:radial-gradient(circle at 50% 0,#7d1b30,var(--deep) 70%) fixed var(--deep);color:var(--maroon);font-family:Marcellus,serif;min-height:100vh}
-.wrap{max-width:960px;margin-inline:auto}
-.card-x{background:var(--ivory);border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:-9px;border-radius:18px;padding:2rem 1.25rem;text-align:center;box-shadow:0 18px 40px #0006}
-.arch{border-radius:50% 50% 18px 18px/22% 22% 18px 18px;overflow:hidden;padding-top:0}
-.toran{display:flex;justify-content:space-between;margin:0 -1.25rem 3rem;border-top:4px solid var(--leaf);padding:0 .5rem}
-.toran i{width:18px;height:18px;border-radius:50%;background:radial-gradient(#ffd25a,var(--mari) 55%,#d96a00);position:relative;margin-top:-10px}
-.toran i::after{content:"";position:absolute;top:16px;left:3px;width:12px;height:30px;background:var(--leaf);border-radius:0 80% 0 80%}
-h1{font-family:"Great Vibes",cursive;font-size:clamp(3.2rem,11vw,6.5rem);line-height:1.15;margin:0}
-h2{font-size:1.5rem;margin-bottom:1rem}
-.amp{display:block;color:#a9781f;font-size:.5em}
-.num{font-size:clamp(1.8rem,8vw,3rem);color:var(--gold);line-height:1}
-.box{background:var(--maroon);color:var(--ivory);border:1px solid var(--gold);border-radius:999px 999px 12px 12px;padding:1.4rem 0 .7rem;font-size:.85rem}
-.btn-g{background:var(--maroon);color:var(--ivory);border:2px solid var(--gold);border-radius:50px;padding:.7rem 1.6rem}
-.btn-g:hover,.btn-g:focus-visible{background:var(--gold);color:var(--deep)}
-#cover{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:1.5rem;background:radial-gradient(circle,#7d1b30,var(--deep));color:var(--ivory);text-align:center;transition:transform 1s ease,visibility 1s}
-#cover.open{transform:translateY(-100%);visibility:hidden}
-.seal{width:150px;height:150px;border-radius:50%;border:4px double var(--deep);background:radial-gradient(#ffe39a,var(--gold) 70%);color:var(--deep);font:2.4rem "Great Vibes",cursive}
-.drop{display:block;animation:drop 1.4s cubic-bezier(.2,.9,.3,1.3) both;animation-play-state:paused}
-.fly{position:absolute;top:50%;font-size:2rem;color:#e11d48;animation:flyL 1.8s ease-out 1s both paused}
-.fly.r{right:8%;animation-name:flyR}.fly.l{left:8%}
-.go .drop,.go .fly{animation-play-state:running}
-.names{position:relative}
-.rain{position:fixed;top:-40px;z-index:30;pointer-events:none;color:#ff4d6d;animation:fall linear forwards}
-@keyframes drop{from{opacity:0;transform:translateY(-60vh)}to{opacity:1;transform:none}}
-@keyframes flyL{from{opacity:0;transform:translateX(-50vw)}to{opacity:1;transform:none}}
-@keyframes flyR{from{opacity:0;transform:translateX(50vw)}to{opacity:1;transform:none}}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-.count{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
-.count .num{font-size:clamp(3rem,12vw,6rem)}
-.count .box{border-radius:20px;padding:2rem 0 1.2rem;font-size:1rem}
-@media(prefers-reduced-motion:reduce){.drop,.fly{animation:none!important}.rain{display:none}*{transition:none!important;scroll-behavior:auto!important}}
-body{overflow-x:hidden}
-.arch{overflow:visible}
-#cover{overflow-y:auto;display:flex;padding:1rem;overflow-x:hidden}
-#cover .inner{margin:auto;width:100%}
-#cover .drop,#cover .side{animation-play-state:running}
-.big{font:clamp(2.8rem,13vw,6rem)/1.25 "Great Vibes",cursive;color:#ffe39a}
-.big .heart{color:#ff4d6d;font-size:.6em}
-.side{position:absolute;font-size:2.2rem;color:#ff4d6d;animation:flyL 1.5s ease-out both}
-.side.l{left:6%}.side.r{right:6%;animation-name:flyR}
-.seal{display:inline-grid;place-items:center;cursor:pointer;width:130px;height:130px;font-size:2rem}
-#op{position:fixed;opacity:0;width:1px;height:1px}
-#op:focus-visible~#cover .seal{outline:4px solid #fff}
-#op:checked~#cover{transform:translateY(-100%);visibility:hidden}
-#op:checked~main .drop,#op:checked~main .fly{animation-play-state:running}
-#op:not(:checked)~main{height:0;overflow:hidden;padding:0!important}
-.btn-g{min-height:48px}
-@media(max-width:575.98px){.card-x{padding:1.5rem .9rem}.toran{margin-inline:-.9rem}.arch{border-radius:80px 80px 18px 18px}h1{font-size:clamp(2.6rem,13vw,3.4rem);overflow-wrap:anywhere}.fly{display:none}.count h2{font-size:1.7rem}.count .num{font-size:2.3rem}.count .box{font-size:.8rem}.btn-g{width:100%}}
-@media(max-height:600px){.seal{width:96px;height:96px;font-size:1.5rem}.big{font-size:2.6rem}}
-</style>
-</head>
-<body>
-<input type="checkbox" id="op" aria-label="Open invitation">
-<div id="cover">
- <span class="side l" style="top:12%">♥</span><span class="side r" style="top:20%">♥</span><span class="side l" style="top:78%;animation-delay:.6s">♥</span><span class="side r" style="top:84%;animation-delay:.9s">♥</span>
- <div class="inner">
-  <p class="fs-4 mb-2">Welcome to our wedding</p>
-  <div class="big"><span class="drop">Venkateswarlu</span><span class="drop heart" style="animation-delay:.5s">♥</span><span class="drop" style="animation-delay:1s">Bhagya</span></div>
-  <p class="my-3">friday, 32 December 2026</p>
-  <label for="op" class="seal">Open ♥</label>
- </div>
-</div>
-
-<main class="container wrap py-4">
- <section class="card-x arch mb-4">
-  <div class="toran" id="toran"></div>
-  <p class="fs-5">♥ Welcome ♥</p>
-  <p>With the blessings of our elders,<br>we invite you and your family to our wedding</p>
-  <div class="names"><span class="fly l" aria-hidden="true">♥</span><span class="fly r" aria-hidden="true">♥</span><h1><span class="drop">Venkateswarlu</span><span class="amp drop" style="animation-delay:.4s">♥</span><span class="drop" style="animation-delay:.8s">Bhagya</span></h1></div>
-  <p class="fs-4 mt-3 mb-1">friday, 32 December 2026</p>
-  <p>at 10:00 AM</p>
-  <p class="fs-5 mb-0">Venkateswara Wedding Hall<br>Prakasam District</p>
- </section>
-
- <section class="card-x count mb-4">
-  <h2 class="display-5 mb-4">♥ Counting down to our big day ♥</h2>
-  <div class="row g-2" aria-label="Countdown">
-   <div class="col-3"><div class="box"><div class="num" id="d">0</div>Days</div></div>
-   <div class="col-3"><div class="box"><div class="num" id="h">0</div>Hours</div></div>
-   <div class="col-3"><div class="box"><div class="num" id="m">0</div>Mins</div></div>
-   <div class="col-3"><div class="box"><div class="num" id="s">0</div>Secs</div></div>
-  </div>
- </section>
-
- <div class="row g-4 mb-4">
-  <div class="col-md-6"><section class="card-x h-100">
-   <h2>Wedding ceremony</h2>
-   <p>Thursday, 31 December 2026<br>10:00 AM</p>
-   <a class="btn btn-g" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Venkateswarlu+%26+Bhagya+Wedding&location=Venkateswara+Wedding+Hall%2C+Prakasam+District&dates=20261231T043000Z/20261231T073000Z">Add to calendar</a>
-  </section></div>
-  <div class="col-md-6"><section class="card-x h-100">
-   <h2>Venue</h2>
-   <p class="fs-4 mb-1">Venkateswara Wedding Hall</p><p>Prakasam District</p>
-   <a class="btn btn-g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Venkateswara+Wedding+Hall+Prakasam+District">View on map</a>
-  </section></div>
- </div>
-
- <section class="card-x">
-  <h2>Your presence is our joy ♥</h2>
-  <p>Please join us and bless the couple.</p>
-  <a class="btn btn-g" id="share" href="https://wa.me/?text=You%20are%20invited%20%F0%9F%92%90%0AVenkateswarlu%20%E2%99%A5%20Bhagya%0AThursday%2C%2031%20December%202026%2C%2010%3A00%20AM%0AVenkateswara%20Wedding%20Hall%2C%20Prakasam%20District%0APlease%20join%20us%21" target="_blank" rel="noopener">Share on WhatsApp</a>
- </section>
-</main>
-
-<script>
-toran.innerHTML = "<i></i>".repeat(innerWidth < 576 ? 12 : 26);
-function heart(delay) {
-  const e = document.createElement("span");
-  e.className = "rain";
-  e.textContent = "♥";
-  e.style.cssText = `left:${Math.random()*96}vw;font-size:${14+Math.random()*24}px;animation-duration:${3+Math.random()*3}s;animation-delay:${delay}s`;
-  e.onanimationend = () => e.remove();
-  document.body.append(e);
+:root {
+  --maroon: #5a0f1f;
+  --deep: #35060f;
+  --gold: #d4a84b;
+  --ivory: #fff8ea;
+  --green: #2f6b3a;
 }
-op.onchange = () => {
-  for (let i = 0; i < 40; i++) heart(Math.random() * 3);
-  setInterval(() => heart(0), 700);
-  scrollTo(0, 0);
-};
 
-const target = Date.parse("2026-12-31T10:00:00+05:30");
-function tick() {
-  const t = Math.max(0, target - Date.now()) / 1000;
-  d.textContent = Math.floor(t / 86400);
-  h.textContent = Math.floor(t / 3600) % 24;
-  m.textContent = Math.floor(t / 60) % 60;
-  s.textContent = Math.floor(t) % 60;
+* {
+  box-sizing: border-box;
 }
-tick();
-setInterval(tick, 1000);
 
-const hosted = location.protocol.startsWith("http") && !/claude/.test(location.hostname);
-const text = "You are invited 💐\nVenkateswarlu ♥ Bhagya\nThursday, 31 December 2026, 10:00 AM\nVenkateswara Wedding Hall, Prakasam District\nPlease join us!" + (hosted ? "\n" + location.href : "");
-share.href = "https://wa.me/?text=" + encodeURIComponent(text);
-</script>
-</body>
-</html>
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #7d1b30, var(--deep) 75%);
+  color: var(--maroon);
+  font-family: 'Marcellus', serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.wrap {
+  max-width: 960px;
+  margin: auto;
+}
+
+.card-x {
+  background: var(--ivory);
+  border: 2px solid var(--gold);
+  outline: 1px solid var(--gold);
+  outline-offset: -9px;
+  border-radius: 20px;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  box-shadow: 0 18px 40px #0006;
+}
+
+.arch {
+  border-radius: 50% 50% 20px 20px / 20% 20% 20px 20px;
+}
+
+.toran {
+  display: flex;
+  justify-content: space-around;
+  border-top: 4px solid var(--green);
+  margin: 0 -1.25rem 3rem;
+  padding: 0 .5rem;
+}
+
+.toran i {
+  width: 17px;
+  height: 17px;
+  background: radial-gradient(#ffd25a, #f59e0b);
+  border-radius: 50%;
+  margin-top: -10px;
+  position: relative;
+}
+
+.toran i::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 3px;
+  width: 11px;
+  height: 28px;
+  background: var(--green);
+  border-radius: 0 80% 0 80%;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.6rem;
+}
+
+.amp {
+  display: block;
+  color: var(--gold);
+  font-size: .55em;
+}
+
+.btn-g {
+  background: var(--maroon);
+  color: var(--ivory);
+  border: 2px solid var(--gold);
+  border-radius: 50px;
+  padding: .8rem 1.6rem;
+  text-decoration: none;
+  display: inline-block;
+  min-height: 48px;
+}
+
+.btn-g:hover {
+  background: var(--gold);
+  color: var(--deep);
+}
+
+#cover {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: radial-gradient(circle, #7d1b30, var(--deep));
+  display: grid;
+  place-items: center;
+  color: var(--ivory);
+  text-align: center;
+  padding: 20px;
+  transition: transform 1s ease, visibility 1s ease;
+}
+
+#cover.open {
+  transform: translateY(-100%);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.big {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(3rem, 12vw, 6rem);
+  color: #ffe39a;
+}
+
+.seal {
+  background: radial-gradient(#ffe39a, var(--gold));
+  border: 5px double var(--deep);
+  color: var(--deep);
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  font-family: 'Great Vibes', cursive;
+  font-size: 2rem
