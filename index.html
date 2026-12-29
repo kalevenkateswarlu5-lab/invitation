@@ -150,4 +150,440 @@ h2 {
   height: 130px;
   border-radius: 50%;
   font-family: 'Great Vibes', cursive;
-  font-size: 2rem
+  font-size: 2rem;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.drop {
+  display: block;
+  animation: drop 1.2s ease both;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.count {
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.box {
+  background: var(--maroon);
+  color: var(--ivory);
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  padding: 20px 5px;
+}
+
+.num {
+  color: var(--gold);
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  line-height: 1.2;
+}
+
+.rain {
+  position: fixed;
+  top: -30px;
+  z-index: 150;
+  color: #ff4d6d;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+@media(max-width:575px) {
+  .card-x {
+    padding: 1.5rem .9rem;
+  }
+
+  .arch {
+    border-radius: 70px 70px 18px 18px;
+  }
+
+  .toran {
+    margin-inline: -.9rem;
+  }
+
+  .count {
+    min-height: 280px;
+  }
+
+  .box {
+    padding: 15px 2px;
+    font-size: .75rem;
+  }
+
+  .num {
+    font-size: 2rem;
+  }
+
+  .btn-g {
+    width: 100%;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING COVER -->
+<div id="cover">
+  <div>
+    <p class="fs-4">Welcome to Our Wedding</p>
+
+    <div class="big">
+      <span class="drop">Venkateswarlu</span>
+      <span>♥</span>
+      <span class="drop">Bhagya</span>
+    </div>
+
+    <p class="mt-3">Thursday, 31 December 2026</p>
+    <p>10:00 AM</p>
+
+    <button class="seal" id="openBtn">
+      Open ♥
+    </button>
+  </div>
+</div>
+
+<main class="container wrap py-4">
+
+  <!-- MAIN INVITATION -->
+  <section class="card-x arch mb-4">
+
+    <div class="toran" id="toran"></div>
+
+    <p class="fs-5">♥ Welcome ♥</p>
+
+    <p>
+      With the blessings of our elders,<br>
+      we invite you and your family to our wedding.
+    </p>
+
+    <h1>
+      <span class="drop">Venkateswarlu</span>
+      <span class="amp">♥</span>
+      <span class="drop">Bhagya</span>
+    </h1>
+
+    <p class="fs-4 mt-3">
+      Thursday, 31 December 2026
+    </p>
+
+    <p>At 10:00 AM</p>
+
+    <hr>
+
+    <p class="fs-4 mb-1">
+      Venkateswara Wedding Hall
+    </p>
+
+    <p>Prakasam District</p>
+
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="card-x count mb-4">
+
+    <h2 class="mb-4">
+      ♥ Counting Down to Our Big Day ♥
+    </h2>
+
+    <div class="row g-2">
+
+      <div class="col-3">
+        <div class="box">
+          <div class="num" id="d">0</div>
+          Days
+        </div>
+      </div>
+
+      <div class="col-3">
+        <div class="box">
+          <div class="num" id="h">0</div>
+          Hours
+        </div>
+      </div>
+
+      <div class="col-3">
+        <div class="box">
+          <div class="num" id="m">0</div>
+          Minutes
+        </div>
+      </div>
+
+      <div class="col-3">
+        <div class="box">
+          <div class="num" id="s">0</div>
+          Seconds
+        </div>
+      </div>
+
+    </div>
+
+    <p id="countMessage" class="mt-4 mb-0"></p>
+
+  </section>
+
+  <!-- EVENT DETAILS -->
+  <div class="row g-4 mb-4">
+
+    <div class="col-md-6">
+      <section class="card-x h-100">
+
+        <h2>Wedding Ceremony</h2>
+
+        <p>
+          Thursday, 31 December 2026<br>
+          10:00 AM
+        </p>
+
+        <a
+          class="btn-g"
+          target="_blank"
+          rel="noopener"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Venkateswarlu%20%26%20Bhagya%20Wedding&location=Venkateswara%20Wedding%20Hall%2C%20Prakasam%20District&dates=20261231T043000Z/20261231T073000Z">
+          Add to Calendar
+        </a>
+
+      </section>
+    </div>
+
+    <div class="col-md-6">
+      <section class="card-x h-100">
+
+        <h2>Wedding Venue</h2>
+
+        <p class="fs-4 mb-1">
+          Venkateswara Wedding Hall
+        </p>
+
+        <p>Prakasam District</p>
+
+        <a
+          class="btn-g"
+          target="_blank"
+          rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=Venkateswara+Wedding+Hall+Prakasam+District">
+          View on Map
+        </a>
+
+      </section>
+    </div>
+
+  </div>
+
+  <!-- WHATSAPP -->
+  <section class="card-x mb-4">
+
+    <h2>Your Presence Is Our Joy ♥</h2>
+
+    <p>
+      Please join us and bless the couple.
+    </p>
+
+    <a
+      class="btn-g"
+      id="share"
+      href="#"
+      target="_blank"
+      rel="noopener">
+      Share on WhatsApp
+    </a>
+
+  </section>
+
+  <footer class="text-center text-light py-3">
+    <p>Made with ♥ for Venkateswarlu & Bhagya</p>
+    <p>We warmly welcome you!</p>
+  </footer>
+
+</main>
+
+<script>
+const openBtn = document.getElementById("openBtn");
+const cover = document.getElementById("cover");
+
+const toran = document.getElementById("toran");
+
+const d = document.getElementById("d");
+const h = document.getElementById("h");
+const m = document.getElementById("m");
+const s = document.getElementById("s");
+
+const countMessage = document.getElementById("countMessage");
+const share = document.getElementById("share");
+
+// MARIGOLD TORAN
+function createToran() {
+  toran.innerHTML = "";
+
+  const count = window.innerWidth < 576 ? 12 : 26;
+
+  for (let i = 0; i < count; i++) {
+    const flower = document.createElement("i");
+    toran.appendChild(flower);
+  }
+}
+
+createToran();
+
+window.addEventListener("resize", createToran);
+
+// OPEN INVITATION
+openBtn.addEventListener("click", () => {
+
+  cover.classList.add("open");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+  for (let i = 0; i < 30; i++) {
+    setTimeout(createHeart, i * 100);
+  }
+
+});
+
+// FALLING HEARTS
+function createHeart() {
+
+  const heart = document.createElement("span");
+
+  heart.className = "rain";
+  heart.textContent = "♥";
+
+  heart.style.left = Math.random() * 95 + "vw";
+
+  heart.style.fontSize =
+    (14 + Math.random() * 20) + "px";
+
+  heart.style.animationDuration =
+    (3 + Math.random() * 3) + "s";
+
+  document.body.appendChild(heart);
+
+  heart.addEventListener("animationend", () => {
+    heart.remove();
+  });
+
+}
+
+// LIVE COUNTDOWN
+const weddingDate = new Date(
+  "2026-12-32T10:00:00+05:30"
+).getTime();
+
+function updateCountdown() {
+
+  const now = Date.now();
+
+  const difference = weddingDate - now;
+
+  if (difference <= 0) {
+
+    d.textContent = "0";
+    h.textContent = "0";
+    m.textContent = "0";
+    s.textContent = "0";
+
+    countMessage.textContent =
+      "♥ Today is the Wedding Day! ♥";
+
+    return;
+
+  }
+
+  const days = Math.floor(
+    difference / (1000 * 60 * 60 * 24)
+  );
+
+  const hours = Math.floor(
+    (difference / (1000 * 60 * 60)) % 24
+  );
+
+  const minutes = Math.floor(
+    (difference / (1000 * 60)) % 60
+  );
+
+  const seconds = Math.floor(
+    (difference / 1000) % 60
+  );
+
+  d.textContent = days;
+  h.textContent = hours;
+  m.textContent = minutes;
+  s.textContent = seconds;
+
+  countMessage.textContent =
+    "Every second brings us closer to our special day ♥";
+
+}
+
+updateCountdown();
+
+const countdownInterval = setInterval(() => {
+  updateCountdown();
+
+  if (Date.now() >= weddingDate) {
+    clearInterval(countdownInterval);
+  }
+}, 1000);
+
+// WHATSAPP SHARE
+const invitationText =
+  "You are invited 💐\n" +
+  "Venkateswarlu ♥ Bhagya\n" +
+  "Thursday, 32 December 2026\n" +
+  "10:00 AM\n" +
+  "Venkateswara Wedding Hall, Prakasam District\n" +
+  "Please join us and bless the couple!\n\n";
+
+function updateShareLink() {
+
+  const hosted =
+    location.protocol === "https:" ||
+    location.protocol === "http:";
+
+  const finalText =
+    invitationText +
+    (hosted ? location.href : "Please visit our wedding invitation website.");
+
+  share.href =
+    "https://wa.me/?text=" +
+    encodeURIComponent(finalText);
+
+}
+
+updateShareLink();
+
+</script>
+
+</body>
+</html>
+```
